@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiscalización vial en Lima Metropolitana y Callao (2021–2024)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --ink: #182230;
+      --muted: #526071;
+      --border: #dce2ea;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --accent-border: #fecaca;
+      --slate: #2c3e50;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-ink: #92400e;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(24, 34, 48, 0.05);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.87rem;
+    }
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1b2838 0%, #2b3c4e 65%, #3c262b 100%);
+      color: #ffffff;
+      padding: 48px 20px 44px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: #f3f4f6;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      max-width: 860px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: #d7dee8;
+      font-size: 1.03rem;
+    }
+    .hero-meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: #c5cedb;
+    }
+    .hero-meta strong { color: #ffffff; }
+
+    /* Main Container */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    section {
+      margin-top: 34px;
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+    .section-desc {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: -10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--slate);
+    }
+    .kpi.accent { border-top-color: var(--accent); }
+    .kpi-value {
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi.accent .kpi-value { color: var(--accent); }
+    .kpi-label {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .chart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .chart-layout { grid-template-columns: 1fr; }
+    }
+
+    .chart-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .chart-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+    }
+    .chart-source {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+    .callout strong { color: #78350f; }
+
+    .callout-info {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #7f1d1d;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tr.highlight-row {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    tr.excluded-row {
+      color: var(--muted);
+      background: #fafafa;
+      font-style: italic;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .controls input[type="search"] {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .bar-inline {
+      display: inline-block;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-right: 6px;
+      opacity: 0.85;
+    }
+
+    /* Recommendation cards */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .rec-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .rec-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    /* Limitations list */
+    ul.clean {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .file-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      background: var(--surface-alt);
+      color: var(--slate);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Seguridad Vial · Lima y Callao</span>
+      </div>
+      <nav aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#distritos">Distritos</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#clases">Clases</a>
+        <a href="#causas">Causas</a>
+        <a href="#limpieza">Limpieza</a>
+        <a href="#limitaciones">Limitaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-top:0;">
+    <div class="hero-inner">
+      <div class="eyebrow">Fundamentos de Ciencia de Datos · ISIL · Trabajo Final</div>
+      <h1>¿En qué distritos y horarios de Lima y Callao conviene priorizar la fiscalización vial?</h1>
+      <p>
+        Análisis reproducible de siniestros de tránsito fatales (2021–2024) orientado a apoyar la planificación de
+        operativos de municipalidades y la Policía Nacional del Perú (PNP). Todos los resultados y gráficos de esta
+        página fueron generados por <code style="color:#ffdada;">src/analisis_distritos.py</code>.
+      </p>
+      <div class="hero-meta">
+        <span><strong>Ámbito:</strong> Lima Metropolitana + Callao (49 distritos con siniestros)</span>
+        <span><strong>Periodo:</strong> 2021–2024 (2025 excluido)</span>
+        <span><strong>Fuente:</strong> ONSV–MTC / UPIAT–PNP (preliminar)</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- RESUMEN KPI -->
+    <section id="resumen" aria-label="Indicadores principales">
+      <div class="kpi-grid">
+        <div class="kpi accent">
+          <div class="kpi-value">1 724</div>
+          <div class="kpi-label">Personas fallecidas</div>
+          <div class="kpi-sub">Lima Metropolitana + Callao, 2021–2024</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">1 658</div>
+          <div class="kpi-label">Siniestros fatales</div>
+          <div class="kpi-sub">De 9 106 registros nacionales (2021–2025)</div>
+        </div>
+        <div class="kpi accent">
+          <div class="kpi-value">49,9 %</div>
+          <div class="kpi-label">En los 10 primeros distritos</div>
+          <div class="kpi-sub">860 de 1 724 fallecidos (de 49 distritos)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">548</div>
+          <div class="kpi-label">Fallecidos en horario nocturno</div>
+          <div class="kpi-sub">20:00–04:00 h (31,8 % del total)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">69,0 %</div>
+          <div class="kpi-label">Causa en investigación</div>
+          <div class="kpi-sub">1 190 fallecidos sin causa concluida</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;" class="rec-grid">
+        <div class="rec-card">
+          <h3>Dónde priorizar</h3>
+          <p>San Martín de Porres (106), San Juan de Lurigancho (103), Lurín (100), Ate (94), Comas (88) y Callao (88) concentran el <strong>33,6 %</strong> de las muertes.</p>
+        </div>
+        <div class="rec-card">
+          <h3>Cuándo fiscalizar</h3>
+          <p>El pico semanal ocurre el <strong>domingo de 04:00 a 08:00 h (82 fallecidos)</strong>, seguido de sábado 20:00–24:00 h (62). Por distrito×franja lidera <strong>Lurín 04–08 h (31)</strong>.</p>
+        </div>
+        <div class="rec-card">
+          <h3>Qué tipo de riesgo domina</h3>
+          <p><strong>Atropello (635) + Atropello fuga (244)</strong> suman <strong>879 fallecidos (51,0 %)</strong>, lo que sugiere priorizar control de velocidad y protección peatonal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1: DISTRITOS -->
+    <section id="distritos">
+      <div class="section-head">
+        <div class="section-tag">Pregunta 1 · Distribución geográfica</div>
+        <h2>¿Qué distritos concentran más fallecidos (2021–2024)?</h2>
+        <p class="section-desc">
+          Comparación de conteos absolutos por distrito (sin denominadores de población ni tráfico) y estadísticas descriptivas sobre los 49 distritos con al menos un siniestro fatal.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="chart-layout">
+          <div class="chart-box">
+            <img src="graficos/d1_distritos.png" alt="Gráfico de barras de los 15 distritos con más fallecidos en Lima Metropolitana y Callao, 2021-2024" />
+            <div class="chart-caption">
+              <strong>Interpretación:</strong> Las muertes se concentran fuertemente en pocos distritos: los 5 primeros reúnen 491 fallecidos (28,5 %), los 10 primeros suman 860 (49,9 %) y los 15 primeros alcanzan 1 137 (66,0 %). San Martín de Porres (106), San Juan de Lurigancho (103) y Lurín (100) superan cada uno el centenar de víctimas.
+            </div>
+            <div class="chart-source">
+              Fuente: ONSV–MTC, registro de siniestros fatales (UPIAT–PNP), 2021–2024, preliminar · Imagen: <span class="file-pill">docs/graficos/d1_distritos.png</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px; font-size:1rem;">Estadísticas descriptivas por distrito (n = 49)</h3>
+            <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+              Fuente: <span class="file-pill">results/estadisticas_descriptivas_distritos.csv</span>
+            </p>
+            <div class="table-wrap">
+              <table aria-label="Estadísticas descriptivas por distrito">
+                <thead>
+                  <tr>
+                    <th>Estadístico</th>
+                    <th class="num">Siniestros</th>
+                    <th class="num">Fallecidos</th>
+                    <th class="num">% Fall.</th>
+                  </tr>
+                </thead>
+                <tbody id="desc-body"></tbody>
+              </table>
+            </div>
+            <p style="margin:12px 0 0; font-size:0.84rem; color:var(--muted);">
+              La media (35,18 fallecidos) supera ampliamente a la mediana (22,00), reflejando una distribución sesgada hacia distritos con alta carga absoluta.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; font-size:1.05rem;">Tabla completa de distritos (49 distritos)</h3>
+            <div style="font-size:0.81rem; color:var(--muted);">
+              Tabla generada en <span class="file-pill">results/estadisticas_distritos.csv</span> (los porcentajes acumulados suman valores redondeados a 1 decimal y cierran en 99,7 %).
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <input type="search" id="district-search" placeholder="Buscar distrito (ej. LURIN, CALLAO, ATE)..." aria-label="Buscar distrito" />
+          <button type="button" class="btn active" id="btn-top15">Ver Top 15</button>
+          <button type="button" class="btn" id="btn-all">Ver los 49</button>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Fallecidos y siniestros por distrito">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Distrito</th>
+                <th class="num">Siniestros</th>
+                <th class="num">Fallecidos</th>
+                <th class="num">% fallecidos</th>
+                <th class="num">% acumulado</th>
+              </tr>
+            </thead>
+            <tbody id="districts-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- P2: HORARIOS -->
+    <section id="horarios">
+      <div class="section-head">
+        <div class="section-tag">Pregunta 2 · Distribución temporal y cruces</div>
+        <h2>¿En qué días, franjas horarias y distritos coinciden más muertes?</h2>
+        <p class="section-desc">
+          Mapa de calor semanal por franja de 4 horas, top 10 combinaciones distrito × franja (entre los 10 distritos con más víctimas) y balance nocturno.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="chart-layout">
+          <div class="chart-box">
+            <img src="graficos/d2_dia_franja.png" alt="Mapa de calor de personas fallecidas por día de la semana y franja horaria, 2021-2024" />
+            <div class="chart-caption">
+              <strong>Interpretación:</strong> Las muertes se elevan al cierre de la semana y en madrugada/tarde-noche. El máximo absoluto ocurre el <strong>domingo de 04:00 a 08:00 h (82 fallecidos)</strong>, seguido de sábado 20:00–24:00 h (62), domingo 00:00–04:00 h (58) y jueves 04:00–08:00 h (58). En cambio, las horas con menos fallecidos son martes 00:00–04:00 h (14) y jueves 00:00–04:00 h (16).
+            </div>
+            <div class="chart-source">
+              Fuente: ONSV–MTC, registro de siniestros fatales (UPIAT–PNP), 2021–2024, preliminar · Imagen: <span class="file-pill">docs/graficos/d2_dia_franja.png</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <h3 style="margin:0 0 6px; font-size:1rem;">Top 10 cruces distrito × franja horaria</h3>
+              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+                Fuente: <span class="file-pill">results/top_distrito_franja.csv</span> (sobre el top 10 de distritos)
+              </div>
+              <div class="table-wrap">
+                <table aria-label="Top 10 combinaciones distrito y franja horaria">
+                  <thead>
+                    <tr>
+                      <th>Distrito</th>
+                      <th>Franja</th>
+                      <th class="num">Fallecidos</th>
+                    </tr>
+                  </thead>
+                  <tbody id="combo-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="margin:0 0 6px; font-size:1rem;">Horario nocturno (20:00–04:00 h) vs. resto</h3>
+              <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+                Fuente: <span class="file-pill">results/nocturno_20_04h.csv</span>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="Comparación horario nocturno vs resto del día">
+                  <thead>
+                    <tr>
+                      <th>Periodo</th>
+                      <th class="num">Fallecidos</th>
+                      <th class="num">% del total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nocturno-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3: CLASES ANUALES -->
+    <section id="clases">
+      <div class="section-head">
+        <div class="section-tag">Pregunta 3 · Evolución por clase de siniestro</div>
+        <h2>¿Cómo evolucionan las muertes según la clase de siniestro (2021–2024)?</h2>
+        <p class="section-desc">
+          Tendencia anual de las cinco clases de siniestro con más personas fallecidas en Lima Metropolitana y Callao.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="chart-box" style="max-width:860px; margin:0 auto;">
+          <img src="graficos/d3_clase_anual.png" alt="Evolución anual de fallecidos por las 5 clases principales de siniestro en Lima Metropolitana y Callao, 2021-2024" />
+          <div class="chart-caption">
+            <strong>Interpretación:</strong> El <strong>atropello</strong> se mantiene durante todo el periodo como la principal causa por clase (pico en 2023), seguido de los <strong>choques</strong>. Sumados, <em>atropello</em> (635) y <em>atropello fuga</em> (244) representan <strong>879 fallecidos (51,0 % del total 2021–2024)</strong>; además, <em>atropello fuga</em> y <em>despiste</em> muestran una tendencia creciente hacia 2024.
+          </div>
+          <div class="chart-source">
+            Fuente: ONSV–MTC, registro de siniestros fatales (UPIAT–PNP), 2021–2024, preliminar · Imagen: <span class="file-pill">docs/graficos/d3_clase_anual.png</span>
+          </div>
+        </div>
+        <div class="callout" style="max-width:860px; margin:14px auto 0;">
+          <strong>Nota visual:</strong> En el gráfico generado directamente por el script original, el recuadro de leyenda se superpone parcialmente con la línea de <em>VOLCADURA</em> entre 2022 y 2023 (el script <code>src/analisis_distritos.py</code> no fue modificado para preservar la reproducibilidad exacta solicitada).
+        </div>
+      </div>
+    </section>
+
+    <!-- P4: CAUSAS -->
+    <section id="causas">
+      <div class="section-head">
+        <div class="section-tag">Pregunta 4 · Factor causal registrado</div>
+        <h2>¿Qué causas principales se registran en los siniestros fatales?</h2>
+        <p class="section-desc">
+          Distribución de fallecidos según la columna <code>CAUSA FACTOR PRINCIPAL</code> en Lima Metropolitana y Callao (2021–2024).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="chart-layout">
+          <div class="chart-box">
+            <img src="graficos/d4_causas.png" alt="Gráfico de barras de causa principal registrada de los siniestros fatales, 2021-2024" />
+            <div class="chart-caption">
+              <strong>Interpretación:</strong> El <strong>69,0 % de los fallecidos (1 190 de 1 724)</strong> figura como <em>EN PROCESO DE INVESTIGACION</em>, lo que impide atribuir causas con certeza para la mayoría de los casos. Entre los <strong>534 fallecidos con causa asignada (31,0 %)</strong>, predomina la imprudencia del conductor (372), seguida de la imprudencia del peatón (126).
+            </div>
+            <div class="chart-source">
+              Fuente: ONSV–MTC, registro de siniestros fatales (UPIAT–PNP), 2021–2024, preliminar · Imagen: <span class="file-pill">docs/graficos/d4_causas.png</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 6px; font-size:1rem;">Tabla de causas principales</h3>
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+              Fuente: <span class="file-pill">results/causas_principales.csv</span>
+            </div>
+            <div class="table-wrap">
+              <table aria-label="Causas principales de siniestros fatales">
+                <thead>
+                  <tr>
+                    <th>Causa factor principal</th>
+                    <th class="num">Fallecidos</th>
+                    <th class="num">% del total</th>
+                  </tr>
+                </thead>
+                <tbody id="causas-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMPIEZA Y COBERTURA -->
+    <section id="limpieza">
+      <div class="section-head">
+        <div class="section-tag">Trazabilidad y calidad de datos</div>
+        <h2>Registro de limpieza y cobertura anual nacional</h2>
+        <p class="section-desc">
+          Auditoria reproducible del paso desde el Excel original (9 106 registros en todo el país, 2021–2025) hasta los 1 658 siniestros analizados.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 4px; font-size:1.02rem;">Registro de limpieza</h3>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+            Fuente: <span class="file-pill">results/registro_limpieza_distritos.csv</span>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Registro de limpieza de datos">
+              <thead>
+                <tr>
+                  <th>Paso</th>
+                  <th class="num">Valor</th>
+                </tr>
+              </thead>
+              <tbody id="limpieza-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 4px; font-size:1.02rem;">Cobertura nacional por año (tras descarte de 2 inválidos)</h3>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+            Fuente: <span class="file-pill">results/cobertura_nacional_por_anio.csv</span>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Cobertura nacional por año">
+              <thead>
+                <tr>
+                  <th>Año</th>
+                  <th class="num">Registros</th>
+                  <th class="num">Fallecidos</th>
+                  <th>Estado en el análisis</th>
+                </tr>
+              </thead>
+              <tbody id="cobertura-body"></tbody>
+            </table>
+          </div>
+          <div class="callout-info">
+            <strong>¿Por qué se excluye 2025?</strong> El año 2025 registra solo 678 siniestros y 789 fallecidos a nivel nacional (menos de un tercio de 2021–2023), evidenciando año incompleto y subregistro. Además, la propia Nota 2 del Excel oficial advierte que <strong>2024 y 2025 son preliminares</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITACIONES Y FUENTE -->
+    <section id="limitaciones">
+      <div class="section-head">
+        <div class="section-tag">Rigor metodológico</div>
+        <h2>Limitaciones y fuente oficial</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:1.02rem;">Limitaciones a considerar</h3>
+          <ul class="clean">
+            <li><strong>Solo siniestros fatales:</strong> No incluye accidentes con solo heridos leves/graves ni daños materiales.</li>
+            <li><strong>Datos preliminares:</strong> Según el propio archivo del ONSV–MTC, los registros de 2024 y 2025 son preliminares; 2025 se excluyó por subregistro manifiesto y 2024 podría actualizarse.</li>
+            <li><strong>Sin denominadores de población ni tráfico:</strong> Se presentan conteos absolutos. Distritos más poblados o atravesados por vías nacionales (como la Panamericana Norte o Sur en SMP, Lurín o Puente Piedra) tienden a concentrar más casos sin que ello equivalga necesariamente a una mayor tasa per cápita o por vehículo-km.</li>
+            <li><strong>Causa principal mayormente inconclusa:</strong> 1 190 fallecidos (69,0 %) están registrados como <em>EN PROCESO DE INVESTIGACION</em>, lo que limita conclusiones causales.</li>
+            <li><strong>Variables con muchos faltantes en el archivo:</strong> Señalización vial (vertical/horizontal) y vehículos dañados presentan altos porcentajes de valores vacíos, aunque no fueron usados para el filtrado ni las agregaciones principales.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:1.02rem;">Cita de la fuente y reproducibilidad</h3>
+          <p style="margin:0 0 10px; font-size:0.92rem;">
+            <strong>Fuente de datos:</strong> Observatorio Nacional de Seguridad Vial (ONSV) – Ministerio de Transportes y Comunicaciones (MTC). <em>Datos de Registro de Siniestros de Tránsito Fatales, 2021–2025 (preliminar)</em>, información registrada por las Unidades de Prevención e Investigación de Accidentes de Tránsito PNP (UPIAT–PNP).
+          </p>
+          <p style="margin:0 0 10px; font-size:0.9rem;">
+            <strong>Portal de datos abiertos:</strong>
+            <a href="https://www.onsv.gob.pe/datosabiertos" target="_blank" rel="noopener noreferrer">https://www.onsv.gob.pe/datosabiertos</a>
+          </p>
+          <p style="margin:0; font-size:0.88rem; color:var(--muted);">
+            <strong>Reproducibilidad:</strong> Todos los gráficos (<span class="file-pill">docs/graficos/</span>) y tablas (<span class="file-pill">results/</span>) se generan ejecutando <span class="file-pill">python src/analisis_distritos.py</span> con los datos en <span class="file-pill">data/raw/BBDD_ONSV*.xlsx</span>. No se recolectan ni publican datos personales.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Trabajo final individual · Fundamentos de Ciencia de Datos (ISIL) · Entrega: 19/12/2026</span>
+      <span>Fuente: ONSV–MTC, registro de siniestros fatales (UPIAT–PNP), 2021–2024, preliminar</span>
+    </div>
+  </footer>
+
+  <script>
+    // Datos exactos copiados de los archivos generados por src/analisis_distritos.py en results/*.csv
+    const TOTAL_FALLECIDOS = 1724;
+
+    const LIMPIEZA = [
+      { paso: "Registros originales (todo el país, 2021-2025)", valor: 9106 },
+      { paso: "Duplicados eliminados", valor: 0 },
+      { paso: "Eliminados por fecha/hora/fallecidos/distrito faltante o inválido", valor: 2 },
+      { paso: "Excluidos por estar fuera de Lima Metropolitana y Callao", valor: 7348 },
+      { paso: "Excluidos 2025 (año incompleto)", valor: 98 },
+      { paso: "REGISTROS FINALES (Lima Metropolitana + Callao, 2021-2024)", valor: 1658, highlight: true },
+      { paso: "Fallecidos en el análisis", valor: 1724, highlight: true },
+      { paso: "Distritos con al menos un siniestro", valor: 49 }
+    ];
+
+    const COBERTURA = [
+      { anio: 2021, registros: 2392, fallecidos: 2826, estado: "Incluido" },
+      { anio: 2022, registros: 2480, fallecidos: 2970, estado: "Incluido" },
+      { anio: 2023, registros: 2000, fallecidos: 2380, estado: "Incluido" },
+      { anio: 2024, registros: 1554, fallecidos: 1891, estado: "Incluido (preliminar)" },
+      { anio: 2025, registros: 678, fallecidos: 789, estado: "Excluido (incompleto)", excluded: true }
+    ];
+
+    const DESC = [
+      { stat: "Conteo (distritos)", sin: "49.00", fal: "49.00", pct: "49.00" },
+      { stat: "Media", sin: "33.84", fal: "35.18", pct: "2.03" },
+      { stat: "Desv. estándar", sin: "29.92", fal: "31.05", pct: "1.81" },
+      { stat: "Mínimo", sin: "2.00", fal: "2.00", pct: "0.10" },
+      { stat: "Percentil 25 %", sin: "9.00", fal: "10.00", pct: "0.60" },
+      { stat: "Mediana (50 %)", sin: "20.00", fal: "22.00", pct: "1.30" },
+      { stat: "Percentil 75 %", sin: "56.00", fal: "58.00", pct: "3.40" },
+      { stat: "Máximo", sin: "105.00", fal: "106.00", pct: "6.10" }
+    ];
+
+    const DISTRITOS = [
+      ["SAN MARTIN DE PORRES", 105, 106, 6.1, 6.1],
+      ["SAN JUAN DE LURIGANCHO", 99, 103, 6.0, 12.1],
+      ["LURIN", 91, 100, 5.8, 17.9],
+      ["ATE", 88, 94, 5.5, 23.4],
+      ["COMAS", 82, 88, 5.1, 28.5],
+      ["CALLAO", 88, 88, 5.1, 33.6],
+      ["LOS OLIVOS", 80, 81, 4.7, 38.3],
+      ["VILLA EL SALVADOR", 78, 79, 4.6, 42.9],
+      ["SANTIAGO DE SURCO", 58, 61, 3.5, 46.4],
+      ["LIMA", 58, 60, 3.5, 49.9],
+      ["LURIGANCHO", 57, 59, 3.4, 53.3],
+      ["CARABAYLLO", 56, 58, 3.4, 56.7],
+      ["PUENTE PIEDRA", 56, 58, 3.4, 60.1],
+      ["CHORRILLOS", 50, 53, 3.1, 63.2],
+      ["RIMAC", 46, 49, 2.8, 66.0],
+      ["SAN JUAN DE MIRAFLORES", 48, 48, 2.8, 68.8],
+      ["VILLA MARIA DEL TRIUNFO", 39, 40, 2.3, 71.1],
+      ["EL AGUSTINO", 37, 38, 2.2, 73.3],
+      ["LA VICTORIA", 36, 37, 2.1, 75.4],
+      ["ANCON", 36, 37, 2.1, 77.5],
+      ["INDEPENDENCIA", 32, 33, 1.9, 79.4],
+      ["SANTA ANITA", 33, 33, 1.9, 81.3],
+      ["VENTANILLA", 27, 28, 1.6, 82.9],
+      ["SAN BORJA", 24, 24, 1.4, 84.3],
+      ["PUNTA HERMOSA", 15, 22, 1.3, 85.6],
+      ["MIRAFLORES", 20, 20, 1.2, 86.8],
+      ["LA MOLINA", 18, 18, 1.0, 87.8],
+      ["PACHACAMAC", 18, 18, 1.0, 88.8],
+      ["SAN MIGUEL", 16, 17, 1.0, 89.8],
+      ["CHACLACAYO", 15, 16, 0.9, 90.7],
+      ["PUEBLO LIBRE", 15, 15, 0.9, 91.6],
+      ["BRENA", 13, 13, 0.8, 92.4],
+      ["CIENEGUILLA", 12, 12, 0.7, 93.1],
+      ["BARRANCO", 11, 11, 0.6, 93.7],
+      ["PUNTA NEGRA", 11, 11, 0.6, 94.3],
+      ["SURQUILLO", 11, 11, 0.6, 94.9],
+      ["SAN BARTOLO", 8, 10, 0.6, 95.5],
+      ["SAN ISIDRO", 9, 9, 0.5, 96.0],
+      ["MAGDALENA DEL MAR", 9, 9, 0.5, 96.5],
+      ["MI PERU", 8, 9, 0.5, 97.0],
+      ["SAN LUIS", 6, 8, 0.5, 97.5],
+      ["LINCE", 7, 7, 0.4, 97.9],
+      ["JESUS MARIA", 6, 7, 0.4, 98.3],
+      ["LA PERLA", 7, 7, 0.4, 98.7],
+      ["PUCUSANA", 6, 6, 0.3, 99.0],
+      ["BELLAVISTA", 4, 4, 0.2, 99.2],
+      ["CARMEN DE LA LEGUA REYNOSO", 4, 4, 0.2, 99.4],
+      ["SANTA ROSA", 3, 3, 0.2, 99.6],
+      ["SANTA MARIA DEL MAR", 2, 2, 0.1, 99.7]
+    ];
+
+    const COMBOS = [
+      ["LURIN", "04-08h", 31],
+      ["LURIN", "20-24h", 29],
+      ["SAN MARTIN DE PORRES", "04-08h", 27],
+      ["CALLAO", "16-20h", 23],
+      ["SAN MARTIN DE PORRES", "08-12h", 23],
+      ["ATE", "12-16h", 22],
+      ["SAN MARTIN DE PORRES", "20-24h", 22],
+      ["SAN JUAN DE LURIGANCHO", "16-20h", 21],
+      ["SAN JUAN DE LURIGANCHO", "20-24h", 21],
+      ["SAN JUAN DE LURIGANCHO", "12-16h", 20]
+    ];
+
+    const NOCTURNO = [
+      { label: "Resto del día (04:00–19:59 h)", fallecidos: 1176 },
+      { label: "Nocturno (20:00–03:59 h)", fallecidos: 548, highlight: true }
+    ];
+
+    const CAUSAS = [
+      ["EN PROCESO DE INVESTIGACION", 1190],
+      ["IMPRUDENCIA DEL CONDUCTOR", 372],
+      ["IMPRUDENCIA DEL PEATON", 126],
+      ["NEGLIGENCIA DEL CONDUCTOR", 30],
+      ["IMPERICIA DEL CONDUCTOR", 2],
+      ["IMPRUDENCIA DEL PASAJERO/OCUPANTE", 2],
+      ["INFRAESTRUCTURA Y ENTORNO VIAL", 2]
+    ];
+
+    const fmtInt = (n) => n.toLocaleString("es-PE");
+    const fmtPct = (v) => v.toFixed(1).replace(".", ",") + " %";
+
+    // Render static tables
+    document.getElementById("limpieza-body").innerHTML = LIMPIEZA.map(r =>
+      `<tr class="${r.highlight ? "highlight-row" : ""}"><td>${r.paso}</td><td class="num">${fmtInt(r.valor)}</td></tr>`
+    ).join("");
+
+    document.getElementById("cobertura-body").innerHTML = COBERTURA.map(r =>
+      `<tr class="${r.excluded ? "excluded-row" : ""}"><td>${r.anio}</td><td class="num">${fmtInt(r.registros)}</td><td class="num">${fmtInt(r.fallecidos)}</td><td>${r.estado}</td></tr>`
+    ).join("");
+
+    document.getElementById("desc-body").innerHTML = DESC.map(r =>
+      `<tr><td>${r.stat}</td><td class="num">${r.sin}</td><td class="num">${r.fal}</td><td class="num">${r.pct}</td></tr>`
+    ).join("");
+
+    document.getElementById("combo-body").innerHTML = COMBOS.map(([d, f, val]) =>
+      `<tr><td>${d}</td><td>${f}</td><td class="num"><span class="bar-inline" style="width:${Math.round(val / 31 * 56)}px;"></span>${val}</td></tr>`
+    ).join("");
+
+    document.getElementById("nocturno-body").innerHTML = NOCTURNO.map(r =>
+      `<tr class="${r.highlight ? "highlight-row" : ""}"><td>${r.label}</td><td class="num">${fmtInt(r.fallecidos)}</td><td class="num">${fmtPct(r.fallecidos / TOTAL_FALLECIDOS * 100)}</td></tr>`
+    ).join("");
+
+    document.getElementById("causas-body").innerHTML = CAUSAS.map(([c, val]) =>
+      `<tr><td>${c}</td><td class="num">${fmtInt(val)}</td><td class="num">${fmtPct(val / TOTAL_FALLECIDOS * 100)}</td></tr>`
+    ).join("");
+
+    // Interactive district table
+    let showAll = false;
+    const searchEl = document.getElementById("district-search");
+    const btnTop15 = document.getElementById("btn-top15");
+    const btnAll = document.getElementById("btn-all");
+    const bodyEl = document.getElementById("districts-body");
+
+    function renderDistricts() {
+      const q = searchEl.value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const indexed = DISTRITOS.map((row, idx) => ({ rank: idx + 1, row }));
+      const filtered = q
+        ? indexed.filter(({ row }) => row[0].includes(q))
+        : (showAll ? indexed : indexed.slice(0, 15));
+
+      if (!filtered.length) {
+        bodyEl.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No se encontraron distritos para "${searchEl.value}".</td></tr>`;
+        return;
+      }
+
+      bodyEl.innerHTML = filtered.map(({ rank, row: [name, sin, fal, pct, cum] }) => {
+        const w = Math.max(3, Math.round((fal / 106) * 72));
+        return `<tr>
+          <td class="num">${rank}</td>
+          <td>${name}</td>
+          <td class="num">${fmtInt(sin)}</td>
+          <td class="num"><span class="bar-inline" style="width:${w}px;"></span>${fmtInt(fal)}</td>
+          <td class="num">${fmtPct(pct)}</td>
+          <td class="num">${fmtPct(cum)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    searchEl.addEventListener("input", renderDistricts);
+    btnTop15.addEventListener("click", () => {
+      showAll = false;
+      btnTop15.classList.add("active");
+      btnAll.classList.remove("active");
+      renderDistricts();
+    });
+    btnAll.addEventListener("click", () => {
+      showAll = true;
+      btnAll.classList.add("active");
+      btnTop15.classList.remove("active");
+      renderDistricts();
+    });
+    renderDistricts();
+  </script>
+</body>
+</html>

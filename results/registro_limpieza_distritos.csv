@@ -1,0 +1,9 @@
+paso,valor
+"Registros originales (todo el país, 2021-2025)",9106
+Duplicados eliminados,0
+Eliminados por fecha/hora/fallecidos/distrito faltante o inválido,2
+Excluidos por estar fuera de Lima Metropolitana y Callao,7348
+Excluidos 2025 (año incompleto),98
+"REGISTROS FINALES (Lima Metropolitana + Callao, 2021-2024)",1658
+Fallecidos en el análisis,1724
+Distritos con al menos un siniestro,49
